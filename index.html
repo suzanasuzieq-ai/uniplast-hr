@@ -606,8 +606,8 @@ function renderSummary() {
 function renderSector(name) {
   const rows = allData[name] || [];
   // Preskoči naslov (row 0) i zaglavlje (row 1), uzmi podatke
-  const dataRows = rows.slice(2).filter(r =>
-    r[1] && r[1] !== '' && r[1] !== 'Ime i prezime' && !String(r[1]).includes('UKUPNO')
+  const dataRows = rows.filter(r =>
+    r[1] && r[1] !== '' && r[1] !== 'Ime i prezime' && !String(r[1]).includes('UKUPNO') && r[1] !== 'Ime I prezime'
   );
   const totalRow = rows.find(r => r[0] && String(r[0]).includes('UKUPNO'));
 
