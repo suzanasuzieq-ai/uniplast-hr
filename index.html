@@ -525,7 +525,9 @@ function pillTip(t) {
 function renderSummary() {
   const rows = allData['📊 SUMMARY'] || [];
   // Redovi sa podacima počinju od indeksa 3 (posle naslova, praznog, zaglavlja)
-  const dataRows = rows.slice(3).filter(r => r[0] && r[0] !== '' && !String(r[0]).includes('UKUPNO'));
+  const dataRows = rows.filter(r => 
+    r[0] && r[0] !== '' && r[0] !== 'Sektor' && !String(r[0]).includes('UKUPNO') && !String(r[0]).includes('PREGLED') && !String(r[0]).includes('HR Evid')
+  );
   const totalRow  = rows.find(r => r[0] && String(r[0]).includes('UKUPNO'));
 
   let totalZap = 0, totalUnosa = 0;
